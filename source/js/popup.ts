@@ -91,10 +91,22 @@ import {configureLinks, setNewTabLinkTitle} from './components/links';
 import {configureModalButtons} from './components/modals/modals';
 import {configureRatingModalButtons, maybeShowRatingModal} from './components/modals/ratingModal';
 import {setReviewInfoStateOnConnectAction} from './vpn/reviewInfo';
+import {initWccBridge} from './wcc-bridge';
 
 const state = {
-	connected: false,
-	restarted: false,
+        connected: false,
+        restarted: false,
+};
+
+let wccBridgeInitialized = false;
+
+const initWccBridgeOnce = () => {
+        if (wccBridgeInitialized) {
+                return;
+        }
+
+        initWccBridge();
+        wccBridgeInitialized = true;
 };
 
 type Theme = 'dark' | 'light' | 'auto';
@@ -1435,6 +1447,7 @@ const start = async () => {
 	maybeShowRatingModal(user);
 };
 
+initWccBridgeOnce();
 triggerPromise(start());
 
 window.addEventListener('message', (event: MessageEvent<string>) => {
